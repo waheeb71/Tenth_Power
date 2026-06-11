@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Phone } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Header: React.FC = () => {
@@ -10,6 +10,7 @@ const Header: React.FC = () => {
 
   const navigation = [
     { name: t('nav.home'), href: '/' },
+    { name: t('nav.about'), href: '/about' },
     { name: t('nav.services'), href: '/services' },
     { name: t('nav.projects'), href: '/projects' },
     { name: t('nav.contact'), href: '/contact' },
@@ -18,64 +19,84 @@ const Header: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="backdrop-blur-md bg-white/70 shadow-md sticky top-0 z-50 border-b border-white/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[var(--border)]">
+      {/* Top strip */}
+      <div className="hidden lg:block bg-[var(--dark)] text-[var(--dark-foreground)]">
+        <div className="container-site flex items-center justify-between h-9 text-xs">
+          <p className="font-medium">
+            {language === 'ar'
+              ? 'الرياض، المملكة العربية السعودية — نخدم جميع مناطق المملكة'
+              : 'Riyadh, Saudi Arabia — Serving all regions of the Kingdom'}
+          </p>
+          <a
+            href="tel:+966532438253"
+            className="flex items-center gap-2 hover:text-sky-300 transition-colors"
+            dir="ltr"
+          >
+            <Phone className="w-3.5 h-3.5" />
+            <span>+966 53 243 8253</span>
+          </a>
+        </div>
+      </div>
 
+      <div className="container-site">
+        <div className="flex justify-between items-center h-[4.5rem]">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-            <img 
-              src="/logo.png" 
-              alt="شعار الشركة" 
-              className="w-12 h-12 object-contain drop-shadow-lg hover:scale-105 transition-transform duration-300"
+          <Link to="/" className="flex items-center gap-3" aria-label={language === 'ar' ? 'القوة العاشرة - الصفحة الرئيسية' : 'The Tenth Power - Home'}>
+            <img
+              src="/logo.png"
+              alt={language === 'ar' ? 'شعار القوة العاشرة' : 'The Tenth Power logo'}
+              className="w-11 h-11 object-contain"
             />
-            <div className="flex flex-col">
-              <h3 className="text-xl font-extrabold bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-600 bg-clip-text text-transparent">
-                القوة العاشرة
-              </h3>
-              <p className="text-gray-600 text-sm font-medium">
-                للزجاج والمقاولات العامة
-              </p>
+            <div className="flex flex-col leading-tight">
+              <span className="text-lg font-extrabold text-[var(--foreground)] tracking-tight">
+                {language === 'ar' ? 'القوة العاشرة' : 'The Tenth Power'}
+              </span>
+              <span className="text-[11px] font-medium text-[var(--muted)]">
+                {language === 'ar' ? 'للزجاج والألمنيوم والمقاولات' : 'Glass, Aluminum & Contracting'}
+              </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 rtl:space-x-reverse">
+          <nav className="hidden md:flex items-center gap-1" aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 group ${
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`px-4 py-2 text-sm font-semibold transition-colors duration-200 border-b-2 ${
                   isActive(item.href)
-                    ? 'text-sky-600 bg-sky-50/70 shadow-inner'
-                    : 'text-gray-700 hover:text-sky-600 hover:bg-white/40'
+                    ? 'text-[var(--accent)] border-[var(--accent)]'
+                    : 'text-[var(--foreground)] border-transparent hover:text-[var(--accent)]'
                 }`}
               >
                 {item.name}
-                <span
-                  className={`absolute bottom-1 left-4 right-4 h-0.5 bg-gradient-to-r from-sky-400 to-cyan-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
-                    isActive(item.href) ? 'scale-x-100' : ''
-                  }`}
-                ></span>
               </Link>
             ))}
           </nav>
 
-          {/* Language Toggle */}
-          <div className="hidden md:flex items-center space-x-3 rtl:space-x-reverse">
+          {/* Actions */}
+          <div className="hidden md:flex items-center gap-3">
             <button
               onClick={toggleLanguage}
-              className="flex items-center space-x-2 rtl:space-x-reverse px-4 py-2 bg-white/60 hover:bg-white/80 text-sky-700 border border-sky-200 rounded-xl transition-all duration-300 font-medium text-sm backdrop-blur-md"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+              aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
             >
-              <Globe className="w-4 h-4 text-sky-600" />
+              <Globe className="w-4 h-4" />
               <span>{language === 'ar' ? 'EN' : 'ع'}</span>
             </button>
+            <Link to="/contact" className="btn-primary !py-2.5 !px-5 text-sm">
+              {language === 'ar' ? 'اطلب عرض سعر' : 'Get a Quote'}
+            </Link>
           </div>
 
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-sky-600 hover:bg-sky-50 transition-all duration-200"
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-[var(--foreground)] hover:bg-[var(--accent-soft)] transition-colors"
+            aria-expanded={isMenuOpen}
+            aria-label={language === 'ar' ? 'فتح القائمة' : 'Open menu'}
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -83,32 +104,39 @@ const Header: React.FC = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white/80 border-t border-sky-100 backdrop-blur-md rounded-b-2xl shadow-lg">
+          <div className="md:hidden border-t border-[var(--border)] py-3 animate-fade-in">
+            <nav className="flex flex-col gap-1" aria-label={language === 'ar' ? 'قائمة الجوال' : 'Mobile navigation'}>
               {navigation.map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200 ${
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={`px-3 py-2.5 rounded-md text-base font-semibold transition-colors ${
                     isActive(item.href)
-                      ? 'text-sky-600 bg-sky-50'
-                      : 'text-gray-700 hover:text-sky-600 hover:bg-white/60'
+                      ? 'text-[var(--accent)] bg-[var(--accent-soft)]'
+                      : 'text-[var(--foreground)] hover:bg-[var(--accent-soft)]'
                   }`}
                 >
                   {item.name}
                 </Link>
               ))}
-
-              <div className="flex items-center justify-between px-3 py-3">
-                <button
-                  onClick={toggleLanguage}
-                  className="flex items-center space-x-2 rtl:space-x-reverse px-3 py-2 rounded-lg border border-sky-200 text-sky-700 hover:bg-sky-50 transition-all duration-200"
-                >
-                  <Globe className="w-4 h-4" />
-                  <span className="text-sm font-medium">{language === 'ar' ? 'EN' : 'ع'}</span>
-                </button>
-              </div>
+            </nav>
+            <div className="flex items-center gap-3 px-3 pt-3">
+              <Link
+                to="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="btn-primary flex-1 !py-2.5 text-sm"
+              >
+                {language === 'ar' ? 'اطلب عرض سعر' : 'Get a Quote'}
+              </Link>
+              <button
+                onClick={toggleLanguage}
+                className="flex items-center gap-1.5 px-3 py-2.5 rounded-md border border-[var(--border)] text-sm font-semibold text-[var(--foreground)]"
+              >
+                <Globe className="w-4 h-4" />
+                <span>{language === 'ar' ? 'EN' : 'ع'}</span>
+              </button>
             </div>
           </div>
         )}

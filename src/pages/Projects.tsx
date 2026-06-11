@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, MapPin, Star, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import SectionWithBackground from "../components/SectionWithBackground";
 import { Helmet } from 'react-helmet-async';
 
 interface Project {
@@ -1030,7 +1029,7 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-amber-50/30">
+    <div className="min-h-screen bg-[var(--background)]">
       {/* SEO Head */}
       <Helmet>
         <title>مشاريع القوة العاشرة للزجاج والألمنيوم | أعمال زجاج واجهات الرياض جدة الدمام</title>
@@ -1087,31 +1086,35 @@ const Projects: React.FC = () => {
       )}
 
       {/* Hero Section */}
-      <SectionWithBackground section="projects" t={t}>
-        <div className="animate-fadeIn">
-          <h1 className="text-4xl lg:text-6xl font-bold mb-6 text-white drop-shadow-2xl">
-            {t('projects.title')} - القوة العاشرة
-          </h1>
-          <p className="text-xl lg:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
-            اكتشفوا مجموعة من أفضل مشاريع القوة العاشرة المنجزة بنجاح والتي تعكس خبرتنا وإتقاننا في أعمال الزجاج والألمنيوم
-          </p>
+      <section className="section-padding !pb-10">
+        <div className="container-site">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <p className="eyebrow">أعمالنا</p>
+            <h1 className="heading-display text-4xl sm:text-5xl">
+              {t('projects.title')}
+            </h1>
+            <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed text-pretty">
+              اكتشفوا مجموعة من أفضل مشاريعنا المنجزة بنجاح والتي تعكس خبرتنا وإتقاننا في أعمال الزجاج والألمنيوم والاستانلس ستيل
+            </p>
+          </div>
         </div>
-      </SectionWithBackground>
+      </section>
 
       {/* Filter Section */}
-      <section className="py-8 bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-40 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center gap-3">
+      <section className="py-5 bg-white/95 backdrop-blur-sm border-y border-[var(--border)] sticky top-0 z-40">
+        <div className="container-site">
+          <div className="flex flex-wrap justify-center gap-2">
             {categories.map((category) => (
               <button
                 key={category.key}
                 onClick={() => setSelectedCategory(category.key)}
-                className={`px-8 py-3 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 ${
+                className={`px-6 py-2.5 rounded-md text-sm font-semibold transition-colors duration-200 border ${
                   selectedCategory === category.key
-                    ? 'bg-gradient-to-r from-sky-400 to-sky-600 text-white shadow-xl scale-105'
-                    : 'bg-white text-gray-700 hover:bg-amber-50 shadow-md hover:shadow-lg'
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                    : 'bg-white border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                 }`}
                 aria-label={`فلترة المشاريع حسب ${category.label}`}
+                aria-pressed={selectedCategory === category.key}
               >
                 {category.label}
               </button>
@@ -1127,69 +1130,55 @@ const Projects: React.FC = () => {
             {filteredProjects.map((project, index) => (
               <article
                 key={project.id}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 animate-fadeIn"
+                className="group card-clean animate-fadeIn"
                 style={{ animationDelay: `${index * 0.05}s` }}
                 itemScope
                 itemType="http://schema.org/CreativeWork"
               >
-                <div className="relative overflow-hidden h-64 bg-gradient-to-br from-gray-100 to-gray-200">
+                <div className="relative overflow-hidden h-64 bg-gray-100">
                   <OptimizedImage
                     src={project.image}
                     alt={`${project.title || project.seoTitle} - ${project.category === 'glass' ? 'زجاج' : 'الومنيوم'} القوة العاشرة`}
                     title={`${project.title || project.seoTitle} - القوة العاشرة ${project.location} ${project.date}`}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 cursor-pointer"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] cursor-pointer"
                     onClick={() => openLightbox(index)}
-                    
                   />
-                  
-                  {/* Overlay عند الـ Hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="text-white text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      <div className="text-4xl mb-2">🔍</div>
-                     {/* <p className="font-bold text-lg">اضغط للعرض</p>*/}
-                    </div>
-                  </div>
-                  
-                  {/* Logo/Watermark */}
-                  <div className="absolute bottom-3 right-3 bg-gradient-to-r from-amber-600 to-amber-500 text-white px-4 py-2 text-xs rounded-lg font-bold shadow-lg">
-                    القوة العاشرة
-                  </div>
-                  
+
                   {/* Category Badge */}
-                  <div className="absolute top-4 right-4 bg-gradient-to-r from-sky-400 to-sky-600 text-white px-4 py-2 rounded-full shadow-xl transform group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-sm font-bold">
-                      {project.category === 'glass' ? ' زجاج' : ' ألمنيوم'}
+                  <div className="absolute top-3 right-3 bg-white/95 text-[var(--foreground)] px-3 py-1.5 rounded-md border border-[var(--border)]">
+                    <span className="text-xs font-bold">
+                      {project.category === 'glass' ? 'زجاج' : 'ألمنيوم'}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-5">
                   <header className="mb-3">
-                    <h3 className="text-lg font-bold text-gray-900 line-clamp-2 group-hover:text-sky-600 transition-colors duration-300" itemProp="name">
+                    <h3 className="text-lg font-bold text-[var(--foreground)] line-clamp-2 group-hover:text-[var(--accent)] transition-colors duration-200" itemProp="name">
                       {project.title || project.seoTitle || 'مشروع القوة العاشرة'}
                     </h3>
                   </header>
                   
                   {project.description && (
-                    <p className="text-gray-600 text-sm mb-4 leading-relaxed line-clamp-2" itemProp="description">
+                    <p className="text-[var(--muted)] text-sm mb-4 leading-relaxed line-clamp-2" itemProp="description">
                       {project.description}
                     </p>
                   )}
 
                   <div className="space-y-2 mb-4">
                     {project.location && (
-                      <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                      <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                        <MapPin className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
                         <span itemProp="locationCreated" className="truncate">{project.location}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <Calendar className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                      <Calendar className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
                       <time itemProp="dateCreated">{project.date}</time>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                  <div className="flex items-center justify-between pt-4 border-t border-[var(--border)]">
                     <div className="flex items-center gap-1" itemProp="aggregateRating" itemScope itemType="http://schema.org/AggregateRating">
                       <span className="sr-only" itemProp="ratingValue">{project.rating}</span>
                       <span className="sr-only" itemProp="bestRating">5</span>
@@ -1197,8 +1186,8 @@ const Projects: React.FC = () => {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-4 h-4 transition-all duration-300 ${
-                            i < project.rating ? 'text-yellow-400 fill-current scale-110' : 'text-gray-300'
+                          className={`w-4 h-4 ${
+                            i < project.rating ? 'text-amber-400 fill-current' : 'text-gray-300'
                           }`}
                           aria-label={i < project.rating ? 'نجمة مملوءة' : 'نجمة فارغة'}
                         />
@@ -1207,9 +1196,9 @@ const Projects: React.FC = () => {
                     
                     <button
                       onClick={() => openLightbox(index)}
-                      className="text-primary-600 hover:text-primary-700 font-semibold text-sm transition-colors duration-300 group-hover:underline"
+                      className="text-[var(--accent)] hover:text-[var(--accent-strong)] font-semibold text-sm transition-colors duration-200"
                     >
-                      عرض المشروع ←
+                      عرض المشروع
                     </button>
                   </div>
 
@@ -1272,34 +1261,26 @@ const Projects: React.FC = () => {
       </section>*/}
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-amber-50 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIgZmlsbD0iI2Y1OTUxNSIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-50"></div>
-        
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-white rounded-3xl shadow-2xl p-8 lg:p-12 animate-fadeIn">
-            <div className="text-6xl mb-6">📞</div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-              هل لديك مشروع تريد تنفيذه مع القوة العاشرة؟
+      <section className="section-padding">
+        <div className="container-site">
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+            <h2 className="heading-display text-3xl md:text-4xl">
+              هل لديك مشروع تريد تنفيذه معنا؟
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto mb-6 rounded-full"></div>
-            <p className="text-xl text-gray-600 mb-10 leading-relaxed">
+            <p className="text-lg text-[var(--muted)] leading-relaxed max-w-xl text-pretty">
               تواصل معنا اليوم للحصول على استشارة مجانية وعرض سعر مخصص لمشروعك
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a
-                href="tel:+966123456789"
-                className="group bg-gradient-to-r from-sky-400 to-sky-600 hover:from-amber-600 hover:to-amber-700 text-white px-10 py-4 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center gap-3"
-                aria-label="اتصل بنا هاتفياً"
-              >
-                <span className="text-2xl group-hover:rotate-12 transition-transform duration-300">📞</span>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="tel:+966532438253" className="btn-primary" aria-label="اتصل بنا هاتفياً">
                 اتصل بنا الآن
               </a>
               <a
-                href="https://wa.me/966123456789"
-                className="group bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-10 py-4 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center gap-3"
+                href="https://wa.me/966532438253"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
                 aria-label="تواصل معنا عبر واتساب"
               >
-                <span className="text-2xl group-hover:scale-125 transition-transform duration-300">💬</span>
                 واتساب
               </a>
             </div>
@@ -1316,7 +1297,7 @@ const Projects: React.FC = () => {
           "alternateName": ["زجاج القوة العاشرة", "الومنيوم القوة العاشرة", "مقاولات القوة العاشرة"],
           "description": "شركة رائدة في أعمال الزجاج والألمنيوم العامة في المملكة العربية السعودية",
           "url": "https://stunning-bubblegum-f108c3.netlify.app",
-          "telephone": "+966123456789",
+          "telephone": "+966532438253",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "شارع الملك فهد",
