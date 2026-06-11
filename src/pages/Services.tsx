@@ -1,157 +1,181 @@
 import React from 'react';
-import { Shield, Settings, Building, Wrench, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Shield, Settings, Layers, CheckCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import SectionWithBackground from "../components/SectionWithBackground"; 
+import SEO from '../components/SEO';
+
 const Services: React.FC = () => {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
+  const isAr = language === 'ar';
+  const Arrow = isAr ? ArrowLeft : ArrowRight;
 
   const services = [
     {
       icon: Shield,
-      title: 'أعمال الزجاج',
-      description: 'تركيب وصيانة جميع أنواع الزجاج المعماري والديكوري بأحدث التقنيات',
-      image: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg',
-      features: [
-        'زجاج السيكوريت والمقسى',
-        'الواجهات الزجاجية',
-        'النوافذ والأبواب الزجاجية',
-        'الزجاج الملون والديكوري',
-        'زجاج العزل الحراري'
-      ]
+      title: isAr ? 'أعمال الزجاج' : 'Glass Works',
+      description: isAr
+        ? 'تركيب وصيانة جميع أنواع الزجاج المعماري والديكوري بأحدث التقنيات وأعلى معايير السلامة.'
+        : 'Installation and maintenance of all types of architectural and decorative glass with the latest technologies and highest safety standards.',
+      image: '/images/al-quwwa-al-ashira-glass-facade-riyadh-2024.jpg',
+      alt: isAr ? 'واجهة زجاجية معمارية من تنفيذ القوة العاشرة في الرياض' : 'Architectural glass facade by The Tenth Power in Riyadh',
+      features: isAr
+        ? ['زجاج السيكوريت والمقسى', 'الواجهات الزجاجية', 'النوافذ والأبواب الزجاجية', 'الزجاج الملون والديكوري', 'زجاج العزل الحراري']
+        : ['Securit & tempered glass', 'Glass facades', 'Glass windows & doors', 'Tinted & decorative glass', 'Thermal insulation glass'],
     },
     {
       icon: Settings,
-      title: 'أعمال الألمنيوم',
-      description: 'تصنيع وتركيب هياكل الألمنيوم والنوافذ والأبواب بجودة عالية',
-      image: 'https://images.pexels.com/photos/271667/pexels-photo-271667.jpeg',
-      features: [
-        'نوافذ وأبواب الألمنيوم',
-        'الواجهات الألمنيوم المركبة',
-        'الهياكل المعدنية',
-        'الحواجز والدرابزين',
-        'أنظمة التهوية'
-      ]
+      title: isAr ? 'أعمال الألمنيوم' : 'Aluminum Works',
+      description: isAr
+        ? 'تصنيع وتركيب هياكل الألمنيوم والنوافذ والأبواب بجودة عالية ومقاسات مخصصة لكل مشروع.'
+        : 'Manufacturing and installation of aluminum structures, windows, and doors with high quality and custom dimensions for each project.',
+      image: '/images/al-quwwa-al-ashira-aluminum-jeddah-2024.jpeg',
+      alt: isAr ? 'أعمال ألمنيوم ونوافذ من تنفيذ القوة العاشرة في جدة' : 'Aluminum and window works by The Tenth Power in Jeddah',
+      features: isAr
+        ? ['نوافذ وأبواب الألمنيوم', 'الواجهات الألمنيوم المركبة', 'الهياكل المعدنية', 'الحواجز والدرابزين', 'أنظمة التهوية']
+        : ['Aluminum windows & doors', 'Composite aluminum facades', 'Metal structures', 'Barriers & railings', 'Ventilation systems'],
     },
-
+    {
+      icon: Layers,
+      title: isAr ? 'أعمال الاستانلس ستيل' : 'Stainless Steel Works',
+      description: isAr
+        ? 'تصميم وتنفيذ التركيبات المعدنية المصنوعة من الاستانلس ستيل بجودة عالية ولمسة عصرية أنيقة.'
+        : 'Design and implementation of high-quality stainless steel installations with a modern, elegant touch.',
+      image: '/images/al-quwwa-al-ashira-stainless-steel-khobar-2023.jpeg',
+      alt: isAr ? 'أعمال استانلس ستيل من تنفيذ القوة العاشرة في الخبر' : 'Stainless steel works by The Tenth Power in Khobar',
+      features: isAr
+        ? ['درابزين الاستانلس ستيل', 'الواجهات والمداخل المعدنية', 'القواطع الداخلية', 'التركيبات الديكورية', 'أعمال التلميع والصيانة']
+        : ['Stainless steel railings', 'Metal facades & entrances', 'Interior partitions', 'Decorative installations', 'Polishing & maintenance'],
+    },
   ];
 
   const process = [
-    { step: '01', title: 'التشاور والتقييم', description: 'نبدأ بفهم احتياجاتكم وتقييم المشروع' },
-    { step: '02', title: 'التصميم والتخطيط', description: 'نضع تصميم مفصل وخطة زمنية للتنفيذ' },
-    { step: '03', title: 'التنفيذ والمتابعة', description: 'نشرع في التنفيذ مع المتابعة المستمرة' },
-    { step: '04', title: 'التسليم والضمان', description: 'نسلم المشروع مع ضمان شامل للجودة' }
+    { step: '01', title: isAr ? 'التشاور والتقييم' : 'Consultation & Assessment', description: isAr ? 'نبدأ بفهم احتياجاتكم ومعاينة الموقع وتقييم المشروع بدقة.' : 'We start by understanding your needs, surveying the site, and assessing the project precisely.' },
+    { step: '02', title: isAr ? 'التصميم والتخطيط' : 'Design & Planning', description: isAr ? 'نضع تصميماً مفصلاً وخطة زمنية واضحة مع عرض سعر شفاف.' : 'We create a detailed design and a clear timeline with a transparent quote.' },
+    { step: '03', title: isAr ? 'التنفيذ والمتابعة' : 'Execution & Follow-up', description: isAr ? 'ننفذ بأيدي فنيين معتمدين مع إشراف هندسي ومتابعة مستمرة.' : 'We execute with certified technicians, engineering supervision, and continuous follow-up.' },
+    { step: '04', title: isAr ? 'التسليم والضمان' : 'Delivery & Warranty', description: isAr ? 'نسلم المشروع في الموعد مع ضمان شامل على جودة الأعمال.' : 'We deliver on time with a comprehensive warranty on workmanship.' },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-   <SectionWithBackground section="services" t={t}>
-  <h1 className="text-4xl lg:text-5xl font-bold mb-6">{t('services.title')}</h1>
-  <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-    نقدم مجموعة شاملة من الخدمات المتخصصة في مجال المقاولات والزجاج والألمنيوم
-  </p>
-</SectionWithBackground>
+    <div className="min-h-screen bg-[var(--background)]">
+      <SEO
+        title={isAr ? 'خدماتنا | زجاج سيكوريت وألمنيوم واستانلس ستيل في الرياض — القوة العاشرة' : 'Our Services | Securit Glass, Aluminum & Stainless Steel in Riyadh — The Tenth Power'}
+        description="خدمات القوة العاشرة: تركيب زجاج سيكوريت وواجهات زجاجية، نوافذ وأبواب ألمنيوم، درابزين استانلس ستيل في الرياض والسعودية. جودة عالمية وضمان شامل — اطلب عرض سعر مجاني."
+        keywords="تركيب زجاج سيكوريت, واجهات زجاجية الرياض, نوافذ ألمنيوم, أبواب ألمنيوم, درابزين استانلس ستيل, قواطع زجاجية, زجاج عزل حراري"
+        path="/services"
+        breadcrumbs={[
+          { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+          { name: isAr ? 'خدماتنا' : 'Services', path: '/services' },
+        ]}
+      />
 
-
-      {/* Services Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-20">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
-                }`}
-              >
-                <div className={`space-y-6 ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
-                  <div className="flex items-center space-x-4 rtl:space-x-reverse">
-                    <div className="w-16 h-16 bg-gradient-to-br from-sky-400 to-sky-600 rounded-xl flex items-center justify-center">
-                      <service.icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h2 className="text-3xl font-bold text-gray-900">{service.title}</h2>
-                  </div>
-                  
-                  <p className="text-lg text-gray-600 leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  <div className="space-y-3">
-                    <h3 className="text-xl font-semibold text-gray-900">ما نقدمه:</h3>
-                    <ul className="space-y-2">
-                      {service.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-center space-x-3 rtl:space-x-reverse">
-                          <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                          <span className="text-gray-700">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className={`relative ${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
-                  <div className="aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-2xl">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-80 object-cover"
-                    />
-                  </div>
-                  <div className="absolute -top-6 -left-6 w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl opacity-20"></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">عملية العمل</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              نتبع منهجية واضحة ومدروسة لضمان نجاح كل مشروع
+      {/* Hero */}
+      <section className="section-padding !pb-0">
+        <div className="container-site">
+          <div className="max-w-3xl flex flex-col gap-5">
+            <p className="eyebrow">{isAr ? 'خدماتنا' : 'Our Services'}</p>
+            <h1 className="heading-display text-4xl sm:text-5xl">
+              {isAr
+                ? 'خدمات متخصصة في الزجاج والألمنيوم والاستانلس'
+                : 'Specialized services in glass, aluminum, and stainless steel'}
+            </h1>
+            <p className="text-lg md:text-xl text-[var(--muted)] leading-relaxed text-pretty">
+              {isAr
+                ? 'نقدم مجموعة شاملة من الخدمات المتخصصة من التصميم إلى التركيب والصيانة، بمعايير جودة عالمية وضمان شامل.'
+                : 'We offer a comprehensive range of specialized services from design to installation and maintenance, with global quality standards and a full warranty.'}
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((step, index) => (
-              <div key={index} className="relative">
-                <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
-                  <div className="text-center">
-                    <div className="w-16 h-16 bg-gradient-to-br from-sky-400 to-sky-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <span className="text-white font-bold text-xl">{step.step}</span>
-                    </div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-3">{step.title}</h3>
-                    <p className="text-gray-600">{step.description}</p>
-                  </div>
-                </div>
-                
-                {index < process.length - 1 && (
-                  <div className="hidden lg:block absolute top-8 -right-4 w-8 h-0.5 bg-gradient-to-r from-sky-400 to-sky-600"></div>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-sky-400 to-sky-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-            مستعدون لبدء مشروعكم؟
-          </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
-            تواصلوا معنا الآن واحصلوا على استشارة مجانية وعرض سعر مفصل
-          </p>
-          <a
-            href="/contact"
-            className="inline-block bg-white text-sky-600 px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-          >
-            احصل على عرض سعر مجاني
-          </a>
+      {/* Services - alternating */}
+      <section className="section-padding">
+        <div className="container-site flex flex-col gap-20 md:gap-28">
+          {services.map((service, index) => (
+            <article
+              key={index}
+              className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
+              }`}
+            >
+              <div className={`flex flex-col gap-5 ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-md bg-[var(--accent-soft)]">
+                    <service.icon className="w-6 h-6 text-[var(--accent)]" aria-hidden="true" />
+                  </div>
+                  <h2 className="heading-display text-2xl md:text-3xl">{service.title}</h2>
+                </div>
+
+                <p className="text-lg text-[var(--muted)] leading-relaxed">{service.description}</p>
+
+                <ul className="flex flex-col gap-2.5">
+                  {service.features.map((feature, featureIndex) => (
+                    <li key={featureIndex} className="flex items-center gap-3">
+                      <CheckCircle className="w-5 h-5 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                      <span className="text-[var(--foreground)]">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link to="/contact" className="inline-flex items-center gap-2 font-semibold text-[var(--accent)] hover:text-[var(--accent-strong)] transition-colors">
+                  <span>{isAr ? 'اطلب هذه الخدمة' : 'Request This Service'}</span>
+                  <Arrow className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className={`rounded-lg overflow-hidden border border-[var(--border)] ${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  className="w-full h-[320px] md:h-[400px] object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-[var(--surface)] border-y border-[var(--border)]">
+        <div className="container-site section-padding">
+          <div className="flex flex-col gap-3 mb-12 max-w-2xl">
+            <p className="eyebrow">{isAr ? 'آلية العمل' : 'Our Process'}</p>
+            <h2 className="heading-display text-3xl md:text-4xl">
+              {isAr ? 'منهجية واضحة لضمان نجاح كل مشروع' : 'A clear methodology to ensure every project succeeds'}
+            </h2>
+          </div>
+
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {process.map((step, index) => (
+              <li key={index} className="flex flex-col gap-3 p-6 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                <span className="text-4xl font-extrabold text-[var(--border)] leading-none" aria-hidden="true">
+                  {step.step}
+                </span>
+                <h3 className="text-lg font-bold text-[var(--foreground)]">{step.title}</h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section-padding">
+        <div className="container-site">
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+            <h2 className="heading-display text-3xl md:text-4xl">
+              {isAr ? 'مستعدون لبدء مشروعكم؟' : 'Ready to start your project?'}
+            </h2>
+            <p className="text-lg text-[var(--muted)] leading-relaxed max-w-xl text-pretty">
+              {isAr
+                ? 'تواصلوا معنا الآن واحصلوا على استشارة مجانية وعرض سعر مفصل خلال 24 ساعة.'
+                : 'Contact us now for a free consultation and a detailed quote within 24 hours.'}
+            </p>
+            <Link to="/contact" className="btn-primary text-base">
+              <span>{isAr ? 'احصل على عرض سعر مجاني' : 'Get a Free Quote'}</span>
+              <Arrow className="w-5 h-5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>
